@@ -4,9 +4,9 @@ import android.os.Bundle
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import androidx.room.Room
 import kotlinx.coroutines.launch
 import android.content.Intent
+import uk.ac.greenwich.kyawmyohtay.contactdatabaseapp.database.*
 
 class MainActivity : AppCompatActivity() {
 
@@ -28,10 +28,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         // Connect to the database
-        db = Room.databaseBuilder(
-            applicationContext,
-            AppDatabase::class.java, "contact-db"
-        ).build()
+        db = DatabaseFactory.getDatabase(this)
         contactDao = db.contactDao()
 
         // Find UI elements

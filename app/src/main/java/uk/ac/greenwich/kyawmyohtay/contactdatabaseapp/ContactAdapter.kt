@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import uk.ac.greenwich.kyawmyohtay.contactdatabaseapp.database.Contact
 
 class ContactAdapter(
     private var contacts: List<Contact>

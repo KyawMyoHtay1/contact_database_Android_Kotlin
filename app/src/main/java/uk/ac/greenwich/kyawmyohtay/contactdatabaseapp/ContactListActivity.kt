@@ -6,8 +6,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import androidx.room.Room
 import kotlinx.coroutines.launch
+import uk.ac.greenwich.kyawmyohtay.contactdatabaseapp.database.*
 
 class ContactListActivity : AppCompatActivity() {
 
@@ -29,11 +29,7 @@ class ContactListActivity : AppCompatActivity() {
         recyclerView.adapter = adapter
 
         // Build the database
-        db = Room.databaseBuilder(
-            applicationContext,
-            AppDatabase::class.java,
-            "contact-db"
-        ).build()
+        db = DatabaseFactory.getDatabase(this)
         contactDao = db.contactDao()
 
         // Load contacts from database

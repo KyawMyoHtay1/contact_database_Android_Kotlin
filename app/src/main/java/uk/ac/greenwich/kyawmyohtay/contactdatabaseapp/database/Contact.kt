@@ -1,4 +1,4 @@
-package uk.ac.greenwich.kyawmyohtay.contactdatabaseapp
+package uk.ac.greenwich.kyawmyohtay.contactdatabaseapp.database
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
