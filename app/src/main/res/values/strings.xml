@@ -1,3 +1,22 @@
 <resources>
-    <string name="app_name">ContactDatabaseApp</string>
+    <string name="app_name">  </string>
+
+    <string name="contact_list_title">Contact List</string>
+    <string name="add_contact_title">Add New Contact</string>
+    <string name="add_contact_subtitle">Create and manage your contacts with beautiful avatars</string>
+    <string name="hint_name">Enter full name</string>
+    <string name="hint_dob">Enter date of birth (DD/MM/YYYY)</string>
+    <string name="hint_email">Enter email address</string>
+    <string name="label_select_avatar">Choose Avatar Style:</string>
+    <string name="btn_view_details">View Contacts</string>
+    <string name="btn_save_details">Save Contact</string>
+    <string name="contact_avatar_desc">Contact avatar</string>
+    <string name="sample_name">John Doe</string>
+    <string name="sample_email">john@example.com</string>
+    <string name="sample_dob">01/01/2000</string>
+    <string name="empty_contacts_message">No contacts found. Add your first contact!</string>
+    <string name="empty_contacts_hint">Tap the back button to add contacts</string>
+    <string name="contact_list_subtitle">Manage your personal contacts</string>
+    <string name="contact_saved_success">Contact saved successfully!</string>
+    <string name="fill_all_fields">Please fill in all required fields</string>
 </resources>

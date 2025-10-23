@@ -6,17 +6,21 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.room.Room
 import kotlinx.coroutines.launch
+import android.content.Intent
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var db: AppDatabase
     private lateinit var contactDao: ContactDao
 
-    // List of avatar images from drawable
-    private val avatarImages = listOf(
-        R.drawable.avatar1,
-        R.drawable.avatar2,
-        R.drawable.avatar3
+    // List of avatar items with names and images
+    private val avatarItems = listOf(
+        AvatarSpinnerAdapter.AvatarItem("Professional", R.drawable.avatar1),
+        AvatarSpinnerAdapter.AvatarItem("Casual", R.drawable.avatar2),
+        AvatarSpinnerAdapter.AvatarItem("Creative", R.drawable.avatar3),
+        AvatarSpinnerAdapter.AvatarItem("Friendly", R.drawable.avatar4),
+        AvatarSpinnerAdapter.AvatarItem("Modern", R.drawable.avatar5),
+        AvatarSpinnerAdapter.AvatarItem("Energetic", R.drawable.avatar6)
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,21 +40,21 @@ class MainActivity : AppCompatActivity() {
         val editEmail = findViewById<EditText>(R.id.editEmail)
         val spinnerAvatar = findViewById<Spinner>(R.id.spinnerAvatar)
         val btnSave = findViewById<Button>(R.id.btnSave)
+        val btnView = findViewById<Button>(R.id.btnView)
 
-        // Setup Spinner with avatar names
-        val avatarNames = listOf("Avatar 1", "Avatar 2", "Avatar 3")
-        spinnerAvatar.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, avatarNames)
+        // Setup Spinner with custom avatar adapter
+        spinnerAvatar.adapter = AvatarSpinnerAdapter(this, avatarItems)
 
         // When Save button clicked
         btnSave.setOnClickListener {
             val name = editName.text.toString().trim()
             val dob = editDob.text.toString().trim()
             val email = editEmail.text.toString().trim()
-            val avatarIndex = spinnerAvatar.selectedItemPosition
-            val avatarResId = avatarImages[avatarIndex]
+            val selectedAvatar = avatarItems[spinnerAvatar.selectedItemPosition]
+            val avatarResId = selectedAvatar.imageResId
 
             if (name.isEmpty() || dob.isEmpty() || email.isEmpty()) {
-                Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.fill_all_fields), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -66,13 +70,18 @@ class MainActivity : AppCompatActivity() {
             lifecycleScope.launch {
                 contactDao.insert(contact)
                 runOnUiThread {
-                    Toast.makeText(this@MainActivity, "Contact saved!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@MainActivity, getString(R.string.contact_saved_success), Toast.LENGTH_SHORT).show()
                     editName.text.clear()
                     editDob.text.clear()
                     editEmail.text.clear()
                     spinnerAvatar.setSelection(0)
                 }
             }
+        }
+
+        // Navigate to list screen
+        btnView.setOnClickListener {
+            startActivity(Intent(this, ContactListActivity::class.java))
         }
     }
 }

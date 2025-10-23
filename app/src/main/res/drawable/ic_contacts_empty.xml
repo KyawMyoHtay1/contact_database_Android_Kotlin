@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80"
+    android:tint="@color/text_hint">
+    
+    <!-- Background circle -->
+    <path
+        android:fillColor="@color/background_light"
+        android:pathData="M40,40m-40,0a40,40 0,1 1,80 0a40,40 0,1 1,-80 0"/>
+    
+    <!-- Person icon -->
+    <path
+        android:fillColor="@color/text_hint"
+        android:pathData="M40,20c-11.05,0 -20,8.95 -20,20s8.95,20 20,20s20,-8.95 20,-20S51.05,20 40,20zM40,52c-6.63,0 -12,-5.37 -12,-12s5.37,-12 12,-12s12,5.37 12,12S46.63,52 40,52z"/>
+    
+    <!-- Body -->
+    <path
+        android:fillColor="@color/text_hint"
+        android:pathData="M40,60c-8.84,0 -16,-3.58 -16,-8v-4h32v4C56,56.42 48.84,60 40,60z"/>
+        
+</vector>

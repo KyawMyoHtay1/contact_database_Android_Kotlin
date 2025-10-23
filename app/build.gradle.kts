@@ -1,17 +1,19 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
-    id("kotlin-kapt") // ✅ Needed for Room
+    id("kotlin-kapt") // Needed for Room
 }
 
 android {
     namespace = "uk.ac.greenwich.kyawmyohtay.contactdatabaseapp"
-    compileSdk = 34 // ✅ safer to use latest stable version
+
+    // 🔧 Updated to meet new library requirements
+    compileSdk = 36  
 
     defaultConfig {
         applicationId = "uk.ac.greenwich.kyawmyohtay.contactdatabaseapp"
         minSdk = 26
-        targetSdk = 34
+        targetSdk = 36   // Updated for consistency
         versionCode = 1
         versionName = "1.0"
 
@@ -45,6 +47,7 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
+    implementation("androidx.cardview:cardview:1.0.0")
 
     // Testing
     testImplementation(libs.junit)

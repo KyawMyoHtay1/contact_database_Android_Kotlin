@@ -1,5 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Basic colors -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    
+    <!-- Primary color scheme -->
+    <color name="primary_blue">#2196F3</color>
+    <color name="primary_blue_dark">#1976D2</color>
+    <color name="primary_blue_light">#BBDEFB</color>
+    
+    <!-- Accent colors -->
+    <color name="accent_teal">#00BCD4</color>
+    <color name="accent_teal_dark">#0097A7</color>
+    <color name="accent_teal_light">#B2EBF2</color>
+    
+    <!-- Background colors -->
+    <color name="background_light">#FAFAFA</color>
+    <color name="background_card">#FFFFFF</color>
+    <color name="background_primary">#E3F2FD</color>
+    
+    <!-- Text colors -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="text_hint">#BDBDBD</color>
+    
+    <!-- Avatar colors -->
+    <color name="avatar_background">#F5F5F5</color>
+    <color name="avatar_border">#E0E0E0</color>
+    
+    <!-- Button colors -->
+    <color name="button_primary">#2196F3</color>
+    <color name="button_secondary">#757575</color>
+    <color name="button_success">#4CAF50</color>
+    
+    <!-- Dark theme colors -->
+    <color name="background_dark">#121212</color>
+    <color name="background_card_dark">#1E1E1E</color>
+    <color name="text_primary_dark">#FFFFFF</color>
+    <color name="text_secondary_dark">#B3B3B3</color>
+    
+    <!-- Legacy colors for compatibility -->
+    <color name="teal_700">#018786</color>
 </resources>
