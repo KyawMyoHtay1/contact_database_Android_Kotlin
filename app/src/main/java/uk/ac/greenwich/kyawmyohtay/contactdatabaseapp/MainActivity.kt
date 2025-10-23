@@ -26,6 +26,9 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        
+        // Hide ActionBar title since we have a header card
+        supportActionBar?.setDisplayShowTitleEnabled(false)
 
         // Connect to the database
         db = DatabaseFactory.getDatabase(this)

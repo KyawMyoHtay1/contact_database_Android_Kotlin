@@ -20,6 +20,9 @@ class ContactListActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_list)
+        
+        // Hide ActionBar title since we have a header card
+        supportActionBar?.setDisplayShowTitleEnabled(false)
 
         recyclerView = findViewById(R.id.recyclerView)
         emptyState = findViewById(R.id.emptyState)

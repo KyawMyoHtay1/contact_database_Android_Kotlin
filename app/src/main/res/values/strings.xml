@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">  </string>
+    <string name="app_name">Contact Database</string>
 
     <string name="contact_list_title">Contact List</string>
     <string name="add_contact_title">Add New Contact</string>
